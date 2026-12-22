@@ -1,0 +1,6 @@
+{
+  "name": "Curbline Wash",
+  "description": "Hot-water driveway power washing, deep oil extraction, and matte paver sealing across Portland and Lake Oswego.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
