@@ -6,9 +6,24 @@ interface FallbackImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
-export function FallbackImage({src, alt, className = '', fallbackLabel}: FallbackImageProps) {
+export function FallbackImage({
+  src,
+  alt,
+  className = '',
+  fallbackLabel,
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority = 'auto',
+  width,
+  height,
+}: FallbackImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -30,6 +45,11 @@ export function FallbackImage({src, alt, className = '', fallbackLabel}: Fallbac
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

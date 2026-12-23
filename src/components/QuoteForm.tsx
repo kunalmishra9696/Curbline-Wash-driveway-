@@ -1,4 +1,4 @@
-import {useState, type FormEvent} from 'react';
+import {memo, useMemo, useState, type FormEvent} from 'react';
 import {ArrowUp, CheckCircle2, Loader2, RotateCcw} from 'lucide-react';
 import {NEIGHBORHOODS, QUOTE_ADDONS, SURFACE_TO_LABEL} from '../data/content';
 import {calculateEstimate, type CalculatorState} from './QuoteCalculator';
@@ -33,7 +33,7 @@ interface SubmittedSummary {
   notes: string;
 }
 
-export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
+export const QuoteForm = memo(function QuoteForm({calculatorState}: QuoteFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -46,13 +46,17 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
   const [submitted, setSubmitted] = useState<SubmittedSummary | null>(null);
 
   const hasService = calculatorState.surfaceId !== null;
-  const estimate = calculateEstimate(calculatorState);
+  const estimate = useMemo(() => calculateEstimate(calculatorState), [calculatorState]);
   const displayTotal = hasService ? estimate.total : 0;
 
-  const selectedAddonsText = calculatorState.addons
-    .map((id) => QUOTE_ADDONS.find((a) => a.id === id)?.label)
-    .filter((label): label is string => Boolean(label))
-    .join(', ');
+  const selectedAddonsText = useMemo(
+    () =>
+      calculatorState.addons
+        .map((id) => QUOTE_ADDONS.find((a) => a.id === id)?.label)
+        .filter((label): label is string => Boolean(label))
+        .join(', '),
+    [calculatorState.addons]
+  );
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -404,4 +408,4 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
       </div>
     </form>
   );
-}
+});

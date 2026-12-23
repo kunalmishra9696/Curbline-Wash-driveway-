@@ -1,6 +1,6 @@
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F6F8F8]/94 backdrop-blur-md border-b border-[#CFD9DC]">
+    <header className="sticky top-0 z-40 w-full bg-[#F6F8F8] border-b border-[#CFD9DC]">
       <div className="w-full px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-4">
         <a
           href="#top"

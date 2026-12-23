@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {memo, useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowUpRight, Mail, MessageCircle, Phone, X} from 'lucide-react';
 import {FAQ_CATEGORIES, type FaqCategory, type FaqItem} from '../data/content';
 
@@ -24,7 +24,7 @@ const SHORT_LABELS: Record<string, string> = {
   trust: 'Trust & Safety',
 };
 
-export function HelpChatWidget({open, onOpenChange}: HelpChatWidgetProps) {
+export const HelpChatWidget = memo(function HelpChatWidget({open, onOpenChange}: HelpChatWidgetProps) {
   const [activeCategory, setActiveCategory] = useState<FaqCategory | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -37,7 +37,7 @@ export function HelpChatWidget({open, onOpenChange}: HelpChatWidgetProps) {
 
   useEffect(() => {
     if (open) {
-      endRef.current?.scrollIntoView({behavior: 'smooth'});
+      endRef.current?.scrollIntoView({behavior: 'auto'});
     }
   }, [messages, open]);
 
@@ -250,4 +250,4 @@ export function HelpChatWidget({open, onOpenChange}: HelpChatWidgetProps) {
       </button>
     </div>
   );
-}
+});

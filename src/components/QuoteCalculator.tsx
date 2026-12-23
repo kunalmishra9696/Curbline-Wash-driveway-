@@ -1,3 +1,4 @@
+import {memo, useMemo} from 'react';
 import {ArrowDownRight, Check, RotateCcw} from 'lucide-react';
 import {
   QUOTE_ADDONS,
@@ -71,8 +72,12 @@ export function calculateEstimate(state: CalculatorState) {
   return {surface, baseWash, addonTotal, total, low, high, lineItems, estHours};
 }
 
-export function QuoteCalculator({value, onChange, onLockEstimate}: QuoteCalculatorProps) {
-  const result = calculateEstimate(value);
+export const QuoteCalculator = memo(function QuoteCalculator({
+  value,
+  onChange,
+  onLockEstimate,
+}: QuoteCalculatorProps) {
+  const result = useMemo(() => calculateEstimate(value), [value]);
   const hasService = result.surface !== null;
 
   const toggleAddon = (id: QuoteAddon['id']) => {
@@ -134,7 +139,7 @@ export function QuoteCalculator({value, onChange, onLockEstimate}: QuoteCalculat
                     type="button"
                     onClick={() => onChange({...value, surfaceId: option.id})}
                     aria-pressed={selected}
-                    className={`p-3.5 sm:p-4 rounded-xl text-left border transition-all duration-150 cursor-pointer ${
+                    className={`p-3.5 sm:p-4 rounded-xl text-left border transition-colors duration-150 cursor-pointer ${
                       selected
                         ? 'bg-[#F6F8F8] text-[#0D1F23] border-[#F6F8F8] shadow-sm'
                         : 'bg-[#152D33] text-[#E1EAEC] border-[#26424A] hover:border-[#7B9FA6]'
@@ -204,7 +209,7 @@ export function QuoteCalculator({value, onChange, onLockEstimate}: QuoteCalculat
                     type="button"
                     onClick={() => toggleAddon(addon.id)}
                     aria-pressed={checked}
-                    className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-xl border text-left transition-colors duration-150 cursor-pointer ${
                       checked
                         ? 'bg-[#1F4A52] border-[#8FB4BA] text-[#F6F8F8]'
                         : 'bg-[#13262B] border-[#26424A] text-[#DCE6E8] hover:border-[#5D828A]'
@@ -297,7 +302,7 @@ export function QuoteCalculator({value, onChange, onLockEstimate}: QuoteCalculat
               type="button"
               disabled={!hasService}
               onClick={() => onLockEstimate(result.total)}
-              className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-all duration-150 ${
+              className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-colors duration-150 ${
                 hasService
                   ? 'bg-[#F6F8F8] text-[#0D1F23] hover:bg-[#DCE7E9] cursor-pointer'
                   : 'bg-[#26424A] text-[#8DAAB0] cursor-not-allowed'
@@ -320,4 +325,4 @@ export function QuoteCalculator({value, onChange, onLockEstimate}: QuoteCalculat
       </div>
     </section>
   );
-}
+});

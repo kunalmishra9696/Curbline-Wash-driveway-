@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {ArrowRight, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck, Star} from 'lucide-react';
 import {
   MEDIA,
@@ -27,10 +27,10 @@ export default function App() {
   const [lockedEstimate, setLockedEstimate] = useState<number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
 
-  const handleLockEstimate = (total: number) => {
+  const handleLockEstimate = useCallback((total: number) => {
     setLockedEstimate(total);
     document.getElementById('quote')?.scrollIntoView({behavior: 'smooth', block: 'start'});
-  };
+  }, []);
 
   return (
     <div id="top" className="min-h-screen bg-[#F6F8F8] text-[#0D1F23]">
@@ -43,6 +43,11 @@ export default function App() {
           <div className="lg:hidden relative w-full h-[230px] sm:h-[320px] overflow-hidden bg-[#F6F8F8]">
             <FallbackImage
               src={MEDIA.heroDriveway}
+              width={1376}
+              height={768}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               alt="Contemporary Pacific Northwest home with freshly power-washed concrete driveway glistening in morning sunlight"
               className="w-full h-full object-cover object-center animate-hero-img"
               fallbackLabel="Curbline Wash · Restored Concrete Driveway"
@@ -61,6 +66,11 @@ export default function App() {
           <div className="hidden lg:block absolute inset-y-0 right-0 w-[64%] pointer-events-none select-none overflow-hidden">
             <FallbackImage
               src={MEDIA.heroDriveway}
+              width={1376}
+              height={768}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               alt="Contemporary Pacific Northwest home with freshly power-washed concrete driveway glistening in morning sunlight"
               className="w-full h-full object-cover object-right animate-hero-img"
               fallbackLabel="Curbline Wash · Restored Concrete Driveway"
@@ -94,7 +104,7 @@ export default function App() {
               <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 animate-hero-delay-2">
                 <a
                   href="#calculator"
-                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#0D1F23] text-[#F6F8F8] text-[13px] sm:text-sm font-semibold hover:bg-[#1F4A52] transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#0D1F23] text-[#F6F8F8] text-[13px] sm:text-sm font-semibold hover:bg-[#1F4A52] transition-[transform,background-color] duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
                 >
                   Estimate My Driveway
                   <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
@@ -187,8 +197,12 @@ export default function App() {
                 <div className="aspect-[16/10] sm:aspect-[2.1/1] overflow-hidden bg-[#0D1F23]">
                   <FallbackImage
                     src={MEDIA.rotaryCleaner}
+                    width={1000}
+                    height={747}
+                    loading="lazy"
+                    decoding="async"
                     alt="Stainless steel commercial rotary surface cleaner removing moss from concrete"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                   />
                 </div>
                 <div className="p-4 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -273,8 +287,12 @@ export default function App() {
                 <div className="aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-[#0D1F23]">
                   <FallbackImage
                     src={MEDIA.oilDegrease}
+                    width={1000}
+                    height={747}
+                    loading="lazy"
+                    decoding="async"
                     alt="Brass pressure washer nozzle applying heated steam stream along concrete garage apron joint"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                   />
                 </div>
                 <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4">
@@ -316,8 +334,12 @@ export default function App() {
                 <div className="aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#0D1F23]">
                   <FallbackImage
                     src={MEDIA.paverSealing}
+                    width={1000}
+                    height={747}
+                    loading="lazy"
+                    decoding="async"
                     alt="Water beading across freshly cleaned and matte-sealed interlocking stone driveway pavers"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                   />
                 </div>
                 <div className="p-4 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">

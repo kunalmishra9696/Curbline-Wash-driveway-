@@ -1,8 +1,8 @@
-import {useState} from 'react';
+import {memo, useState} from 'react';
 import {Minus, Plus} from 'lucide-react';
 import {PROCESS_STEPS} from '../data/content';
 
-export function ProcessAccordion() {
+export const ProcessAccordion = memo(function ProcessAccordion() {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
@@ -12,7 +12,7 @@ export function ProcessAccordion() {
         return (
           <div
             key={step.number}
-            className={`transition-all duration-200 ${
+            className={`transition-colors duration-150 ${
               isOpen
                 ? 'bg-[#0D1F23] text-[#F6F8F8] rounded-2xl border-transparent my-3 first:mt-0 last:mb-0 shadow-sm'
                 : 'bg-transparent text-[#0D1F23]'
@@ -89,4 +89,4 @@ export function ProcessAccordion() {
       })}
     </div>
   );
-}
+});

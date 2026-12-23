@@ -1,4 +1,4 @@
-import {useCallback, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
+import {memo, useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {MoveHorizontal} from 'lucide-react';
 import {MEDIA} from '../data/content';
 import {FallbackImage} from './FallbackImage';
@@ -10,19 +10,46 @@ const MODES: {id: CompareMode; label: string}[] = [
   {id: 'side-by-side', label: 'Side by Side'},
 ];
 
-export function BeforeAfterSlider() {
+export const BeforeAfterSlider = memo(function BeforeAfterSlider() {
   const [mode, setMode] = useState<CompareMode>('slider');
   const [position, setPosition] = useState(50);
-  const draggingRef = useRef(false);
-  const frameRef = useRef<HTMLDivElement>(null);
 
-  const updateFromClientX = useCallback((clientX: number) => {
-    const rect = frameRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0) return;
-    const raw = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.max(3, Math.min(97, raw));
-    setPosition(clamped);
+  const draggingRef = useRef(false);
+  const posRef = useRef(50);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const clipRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+
+  const applyVisualPosition = useCallback((pct: number) => {
+    posRef.current = pct;
+    if (clipRef.current) {
+      clipRef.current.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    }
+    if (handleRef.current) {
+      handleRef.current.style.left = `${pct}%`;
+    }
+    if (labelRef.current) {
+      labelRef.current.textContent = `1,180 sq ft · ${Math.round(pct)}% split`;
+    }
   }, []);
+
+  useEffect(() => {
+    if (mode === 'slider') {
+      applyVisualPosition(position);
+    }
+  }, [mode, position, applyVisualPosition]);
+
+  const updateFromClientX = useCallback(
+    (clientX: number) => {
+      const rect = frameRef.current?.getBoundingClientRect();
+      if (!rect || rect.width === 0) return;
+      const raw = ((clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.max(3, Math.min(97, raw));
+      applyVisualPosition(clamped);
+    },
+    [applyVisualPosition]
+  );
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     draggingRef.current = true;
@@ -36,7 +63,9 @@ export function BeforeAfterSlider() {
   };
 
   const handlePointerUp = () => {
+    if (!draggingRef.current) return;
     draggingRef.current = false;
+    setPosition(Math.round(posRef.current));
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -116,18 +145,27 @@ export function BeforeAfterSlider() {
             {/* Base layer: AFTER clean driveway */}
             <FallbackImage
               src={MEDIA.afterClean}
+              width={1376}
+              height={768}
+              loading="lazy"
+              decoding="async"
               alt="Clean restored concrete driveway after heated rotary washing"
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
               fallbackLabel="After · Restored Concrete"
             />
 
-            {/* Clipped top layer: pixel-matched BEFORE dirty driveway */}
+            {/* Clipped top layer: pixel-matched BEFORE dirty driveway (direct ref update, zero drag re-renders) */}
             <div
+              ref={clipRef}
               className="absolute inset-0 overflow-hidden pointer-events-none"
               style={{clipPath: `inset(0 ${100 - position}% 0 0)`}}
             >
               <FallbackImage
                 src={MEDIA.beforeDirty}
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 alt="Identical concrete driveway heavily stained with moss, algae, and oil before washing"
                 className="w-full h-full object-cover object-center"
                 fallbackLabel="Before · Moss & Oil Stained"
@@ -136,6 +174,7 @@ export function BeforeAfterSlider() {
 
             {/* Crisp vertical hairline divider + dark basalt handle */}
             <div
+              ref={handleRef}
               className="absolute inset-y-0 w-[2px] bg-[#F6F8F8] shadow-[0_0_14px_rgba(13,31,35,0.45)] pointer-events-none"
               style={{left: `${position}%`, transform: 'translateX(-50%)'}}
             >
@@ -152,7 +191,9 @@ export function BeforeAfterSlider() {
               <span aria-hidden="true">·</span>
               <span className="font-semibold text-[#1F4A52]">Right: After (200°F rotary wash)</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span className="font-mono tabular-nums hidden sm:inline">1,180 sq ft · {Math.round(position)}% split</span>
+              <span ref={labelRef} className="font-mono tabular-nums hidden sm:inline">
+                1,180 sq ft · {Math.round(position)}% split
+              </span>
             </div>
 
             <div className="flex items-center gap-4 font-semibold">
@@ -183,11 +224,15 @@ export function BeforeAfterSlider() {
       )}
 
       {mode === 'side-by-side' && (
-        <div className="px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="px-4 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-5">
           <figure className="rounded-2xl overflow-hidden border border-[#CFD9DC] bg-[#FFFFFF]">
             <div className="aspect-[16/9] overflow-hidden bg-[#0D1F23]">
               <FallbackImage
                 src={MEDIA.beforeDirty}
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 alt="Concrete driveway covered in moss, algae, and oil stains before washing"
                 className="w-full h-full object-cover object-center"
               />
@@ -202,6 +247,10 @@ export function BeforeAfterSlider() {
             <div className="aspect-[16/9] overflow-hidden bg-[#0D1F23]">
               <FallbackImage
                 src={MEDIA.afterClean}
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 alt="Identical concrete driveway cleanly restored after heated rotary washing"
                 className="w-full h-full object-cover object-center"
               />
@@ -215,4 +264,4 @@ export function BeforeAfterSlider() {
       )}
     </div>
   );
-}
+});

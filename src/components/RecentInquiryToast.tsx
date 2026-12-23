@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {memo, useEffect, useState} from 'react';
 import {Droplets, X} from 'lucide-react';
 import {RECENT_INQUIRIES} from '../data/content';
 
@@ -6,7 +6,7 @@ interface RecentInquiryToastProps {
   hidden?: boolean;
 }
 
-export function RecentInquiryToast({hidden = false}: RecentInquiryToastProps) {
+export const RecentInquiryToast = memo(function RecentInquiryToast({hidden = false}: RecentInquiryToastProps) {
   const [dismissed, setDismissed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [index, setIndex] = useState(0);
@@ -74,4 +74,4 @@ export function RecentInquiryToast({hidden = false}: RecentInquiryToastProps) {
       </div>
     </aside>
   );
-}
+});
