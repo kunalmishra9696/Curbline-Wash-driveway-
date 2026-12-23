@@ -46,20 +46,20 @@ export function RecentInquiryToast({hidden = false}: RecentInquiryToastProps) {
   return (
     <aside
       aria-live="polite"
-      className="fixed bottom-5 left-4 sm:left-5 z-40 w-[calc(100vw-5.75rem)] max-w-[300px] animate-capsule-in"
+      className="fixed bottom-4 left-3 sm:bottom-5 sm:left-5 z-40 w-[calc(100vw-5.25rem)] max-w-[272px] sm:max-w-[300px] animate-capsule-in"
     >
-      <div className="flex items-start gap-3.5 px-4 py-4 rounded-[28px] bg-[#0D1F23] text-[#F6F8F8] border border-[#2B4B53] shadow-[0_14px_36px_rgba(13,31,35,0.28)]">
-        <div className="w-10 h-10 rounded-full bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shrink-0 mt-0.5">
-          <Droplets className="w-4.5 h-4.5" strokeWidth={1.8} />
+      <div className="flex items-start gap-3 px-3.5 py-3 sm:px-4 sm:py-4 rounded-[24px] sm:rounded-[28px] bg-[#0D1F23] text-[#F6F8F8] border border-[#2B4B53] shadow-[0_14px_36px_rgba(13,31,35,0.28)]">
+        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shrink-0 mt-0.5">
+          <Droplets className="w-4 h-4 sm:w-4.5 sm:h-4.5" strokeWidth={1.8} />
         </div>
-        <div className="flex-1 min-w-0 leading-snug space-y-0.5 pr-1">
-          <p className="text-[13px] font-semibold text-[#F6F8F8]">
+        <div className="flex-1 min-w-0 leading-snug space-y-0.5 pr-0.5">
+          <p className="text-[12px] sm:text-[13px] font-semibold text-[#F6F8F8]">
             {entry.name}
           </p>
-          <p className="text-[12px] text-[#DCE6E8]">
+          <p className="text-[11px] sm:text-[12px] text-[#DCE6E8]">
             {entry.action}
           </p>
-          <p className="text-[11px] font-mono text-[#9ABDC2] pt-0.5">
+          <p className="text-[10px] sm:text-[11px] font-mono text-[#9ABDC2] pt-0.5">
             {entry.area} · {entry.timeAgo}
           </p>
         </div>

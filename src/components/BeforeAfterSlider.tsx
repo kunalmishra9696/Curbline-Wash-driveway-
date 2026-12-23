@@ -58,12 +58,12 @@ export function BeforeAfterSlider() {
   return (
     <div className="w-full">
       {/* Header row outside image frame */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6 px-5 sm:px-8 lg:px-12">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 px-4 sm:px-8 lg:px-12">
         <div>
-          <p className="text-xs font-mono font-medium text-[#2F6F78] mb-2">
+          <p className="text-[11px] sm:text-xs font-mono font-medium text-[#2F6F78] mb-1.5">
             Real Driveway Restoration · Exact Same Slab
           </p>
-          <h2 className="text-[clamp(1.85rem,3vw,2.7rem)] leading-[1.06] tracking-[-0.03em] font-semibold text-[#0D1F23]">
+          <h2 className="text-[1.55rem] sm:text-[2.1rem] lg:text-[clamp(2rem,2.9vw,2.7rem)] leading-[1.08] tracking-[-0.03em] font-semibold text-[#0D1F23]">
             Drag to reveal the clean pour
           </h2>
         </div>
@@ -82,7 +82,7 @@ export function BeforeAfterSlider() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setMode(item.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#0D1F23] text-[#F6F8F8]'
                     : 'text-[#3E555E] hover:text-[#0D1F23]'
@@ -136,17 +136,17 @@ export function BeforeAfterSlider() {
 
             {/* Crisp vertical hairline divider + dark basalt handle */}
             <div
-              className="absolute inset-y-0 w-[2.5px] bg-[#F6F8F8] shadow-[0_0_16px_rgba(13,31,35,0.45)] pointer-events-none"
+              className="absolute inset-y-0 w-[2px] bg-[#F6F8F8] shadow-[0_0_14px_rgba(13,31,35,0.45)] pointer-events-none"
               style={{left: `${position}%`, transform: 'translateX(-50%)'}}
             >
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0D1F23] border-[3px] border-[#F6F8F8] text-[#F6F8F8] flex items-center justify-center shadow-xl">
-                <MoveHorizontal className="w-5 h-5" strokeWidth={2} />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#0D1F23] border-2 sm:border-[3px] border-[#F6F8F8] text-[#F6F8F8] flex items-center justify-center shadow-xl">
+                <MoveHorizontal className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
               </div>
             </div>
           </div>
 
           {/* All captions & controls placed cleanly BELOW the photo */}
-          <div className="px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#3E555E]">
+          <div className="px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs text-[#3E555E]">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-semibold text-[#0D1F23]">Left: Before (7 winters untreated)</span>
               <span aria-hidden="true">·</span>

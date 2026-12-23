@@ -28,6 +28,7 @@ export const TICKER_ITEMS = [
 export interface SurfacePricing {
   id: 'concrete' | 'pavers' | 'aggregate' | 'asphalt';
   label: string;
+  shortDesc: string;
   ratePerSqFt: number;
   minCharge: number;
   pressureSpec: string;
@@ -37,35 +38,39 @@ export interface SurfacePricing {
 export const SURFACE_OPTIONS: SurfacePricing[] = [
   {
     id: 'concrete',
-    label: 'Brushed Concrete',
+    label: 'Standard Concrete',
+    shortDesc: 'Plain poured driveway',
     ratePerSqFt: 0.28,
     minCharge: 225,
     pressureSpec: '3,200 PSI · 195°F',
-    summary: 'Even rotary extraction clears moss, algae, and tire marks with zero stripes',
+    summary: 'Deep hot-water wash removes moss, black grime, and tire marks evenly with zero stripes',
   },
   {
     id: 'pavers',
-    label: 'Interlocking Pavers',
+    label: 'Brick & Stone Pavers',
+    shortDesc: 'Individual interlocking blocks',
     ratePerSqFt: 0.36,
     minCharge: 275,
     pressureSpec: '2,400 PSI · Low-Shear',
-    summary: 'Lifts joint moss cleanly and preps stone for fresh sand and matte sealing',
+    summary: 'Clears moss and weeds from paver gaps cleanly without washing out base sand',
   },
   {
     id: 'aggregate',
-    label: 'Exposed Aggregate',
+    label: 'Pebble Concrete',
+    shortDesc: 'Rough surface with tiny stones',
     ratePerSqFt: 0.32,
     minCharge: 250,
     pressureSpec: '2,600 PSI · Soft-Wash',
-    summary: 'Dissolves organic buildup while keeping embedded river pebbles locked in place',
+    summary: 'Gentle soak removes green buildup while keeping small pebbles locked in place',
   },
   {
     id: 'asphalt',
-    label: 'Stamped & Asphalt',
+    label: 'Asphalt / Blacktop',
+    shortDesc: 'Dark blacktop or stamped slab',
     ratePerSqFt: 0.24,
     minCharge: 210,
     pressureSpec: '1,800 PSI · Wide Fan',
-    summary: 'Gentle thermal rinse removes pine tannins and mud without stripping sealants',
+    summary: 'Low-pressure warm rinse lifts dirt, moss, and pine stains without harming sealants',
   },
 ];
 
@@ -80,23 +85,30 @@ export interface QuoteAddon {
 export const QUOTE_ADDONS: QuoteAddon[] = [
   {
     id: 'degrease',
-    label: 'Hot Oil & Rust Extraction',
-    description: 'Enzymatic dwell and 200°F spot flush on garage aprons',
+    label: 'Oil & Rust Stain Removal',
+    description: 'Deep hot scrub for dark garage oil and rust spots',
     flatFee: 65,
   },
   {
     id: 'sealer',
-    label: 'Matte Siloxane Sealer',
-    description: 'Invisible breathable coat guarding against oil and winter moss',
+    label: 'Protective Clear Sealer',
+    description: 'Invisible matte coat that repels water, oil, and moss',
     perSqFt: 0.22,
   },
   {
     id: 'sidewalk',
-    label: 'Sidewalk & Curb Strip',
-    description: 'Front walkway, entry apron, and street curb band',
+    label: 'Walkway & Curb Wash',
+    description: 'Cleans your front walkway and street curb strip too',
     flatFee: 75,
   },
 ];
+
+export const STANDARD_INCLUDES = [
+  'Full driveway hot-water wash',
+  'Moss and dark algae treatment',
+  'Plants and lawn watered for safety',
+  'Clean rinse of garage door trim',
+] as const;
 
 export interface ProcessStep {
   number: string;
@@ -172,7 +184,7 @@ export const TESTIMONIALS: Testimonial[] = [
       'Eight winters under Douglas firs turned our driveway nearly black. Curbline finished 1,400 sq ft in under three hours and left every joint sharp without hurting our ferns',
     author: 'Hannah Lindstrom',
     neighborhood: 'Lake Oswego, OR',
-    surface: 'Brushed Concrete · 1,400 sq ft',
+    surface: 'Standard Concrete · 1,400 sq ft',
     result: 'Moss cleared in 1 visit',
   },
   {
@@ -188,7 +200,7 @@ export const TESTIMONIALS: Testimonial[] = [
       'They washed our charcoal pavers, swept in fresh polymeric sand, and applied a matte sealer that still beads rain four months later without looking glossy',
     author: 'Claire & Ben Morales',
     neighborhood: 'Dunthorpe, OR',
-    surface: 'Interlocking Pavers · 980 sq ft',
+    surface: 'Brick & Stone Pavers · 980 sq ft',
     result: 'Resanded & matte sealed',
   },
 ];
@@ -205,10 +217,10 @@ export const NEIGHBORHOODS = [
 ] as const;
 
 export const SURFACE_TO_LABEL: Record<SurfacePricing['id'], string> = {
-  concrete: 'Brushed Concrete',
-  pavers: 'Interlocking Pavers',
-  aggregate: 'Exposed Aggregate',
-  asphalt: 'Stamped & Asphalt',
+  concrete: 'Standard Concrete',
+  pavers: 'Brick & Stone Pavers',
+  aggregate: 'Pebble Concrete',
+  asphalt: 'Asphalt / Blacktop',
 };
 
 export interface RecentInquiry {
@@ -228,13 +240,13 @@ export const RECENT_INQUIRIES: RecentInquiry[] = [
   {name: 'Nadia Hassan', area: 'Dunthorpe', action: 'sent an estate driveway inquiry', timeAgo: '16m ago'},
   {name: 'Chloe Nguyen', area: 'Alameda', action: 'requested a hot-water wash quote', timeAgo: '19m ago'},
   {name: 'Sam Henderson', area: 'Lake Oswego', action: 'booked a Thursday morning wash', timeAgo: '22m ago'},
-  {name: 'Keiko Tanaka', area: 'West Hills', action: 'requested an aggregate soft-wash', timeAgo: '25m ago'},
+  {name: 'Keiko Tanaka', area: 'West Hills', action: 'requested a pebble concrete wash', timeAgo: '25m ago'},
   {name: 'Caleb Foster', area: 'Beaverton', action: 'submitted a quote inquiry', timeAgo: '28m ago'},
   {name: 'Elena Rossi', area: 'Dunthorpe', action: 'requested paver resanding & seal', timeAgo: '31m ago'},
   {name: 'Jordan Brooks', area: 'Tigard', action: 'requested a concrete wash quote', timeAgo: '34m ago'},
   {name: 'Tessa McAllister', area: 'Sellwood', action: 'booked a driveway degreasing slot', timeAgo: '37m ago'},
   {name: 'Devon Park', area: 'Laurelhurst', action: 'submitted a quote inquiry', timeAgo: '41m ago'},
-  {name: 'Sofia Delgado', area: 'Alameda', action: 'requested a matte sealer quote', timeAgo: '44m ago'},
+  {name: 'Sofia Delgado', area: 'Alameda', action: 'requested a clear sealer quote', timeAgo: '44m ago'},
   {name: "Liam O'Connor", area: 'Lake Oswego', action: 'sent a double-wide driveway quote', timeAgo: '48m ago'},
   {name: 'Amara Osei', area: 'West Hills', action: 'requested a moss removal estimate', timeAgo: '51m ago'},
   {name: 'Grant Holloway', area: 'Beaverton', action: 'submitted a curb-to-garage inquiry', timeAgo: '55m ago'},
@@ -265,7 +277,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: 'p1',
         question: 'How is my price calculated?',
         answer:
-          'We multiply your driveway square footage by the surface rate ($0.24–$0.36/sq ft, minimum $210–$275) and add any extras you select like oil extraction ($65), sidewalk & curb ($75), or matte sealer ($0.22/sq ft).',
+          'We multiply your driveway square footage by the surface rate ($0.24–$0.36/sq ft, minimum $210–$275) and add any extras you select like oil & rust stain removal ($65), walkway & curb wash ($75), or clear sealer ($0.22/sq ft).',
         keywords: ['price', 'cost', 'calculate', 'rate', 'sq ft', 'how much'],
         actionLabel: 'Open Calculator',
         actionHref: '#calculator',
@@ -308,7 +320,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: 'b1',
         question: 'How do I book an appointment?',
         answer:
-          'Step 1: Estimate your surface in our quick calculator. Step 2: Pick your preferred time window. Step 3: Submit the quote form for $0—no card required.',
+          'Step 1: Choose your driveway type in our Instant Estimator. Step 2: Pick your preferred time window. Step 3: Submit the quote form for $0—no card required.',
         keywords: ['book', 'appointment', 'schedule', 'reserve', 'how to'],
         actionLabel: 'Go to Quote Form',
         actionHref: '#quote',
@@ -324,7 +336,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: 'b3',
         question: 'How long will the service take?',
         answer:
-          'Most standard 2-car driveways take 1.5 to 2.5 hours. Larger estate pours or jobs adding polymeric sanding and sealer typically take 3 to 4.5 hours.',
+          'Most standard 2-car driveways take 1.5 to 2.5 hours. Larger estate pours or jobs adding sanding and sealer typically take 3 to 4.5 hours.',
         keywords: ['long', 'time', 'duration', 'hours', 'take'],
       },
       {
@@ -358,7 +370,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: 'd2',
         question: 'What is NOT included / what costs extra?',
         answer:
-          'Optional add-ons cost extra: deep oil/rust poultice extraction (+$65), front sidewalk & curb band (+$75), breathable matte siloxane sealer (+$0.22/sq ft), and paver polymeric resanding (quoted by joint width).',
+          'Optional add-ons cost extra: oil & rust stain removal (+$65), walkway & curb wash (+$75), protective clear sealer (+$0.22/sq ft), and paver resanding (quoted by joint width).',
         keywords: ['not included', 'extra', 'add-on', 'excluded', 'sealer'],
       },
       {

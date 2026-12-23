@@ -1,7 +1,8 @@
 import {useState, type FormEvent} from 'react';
-import {CheckCircle2, RotateCcw} from 'lucide-react';
+import {ArrowUp, CheckCircle2, RotateCcw} from 'lucide-react';
 import {NEIGHBORHOODS, QUOTE_ADDONS, SURFACE_TO_LABEL} from '../data/content';
-import type {CalculatorState} from './QuoteCalculator';
+import {calculateEstimate, type CalculatorState} from './QuoteCalculator';
+import {AnimatedNumber} from './AnimatedNumber';
 
 interface QuoteFormProps {
   calculatorState: CalculatorState;
@@ -9,6 +10,7 @@ interface QuoteFormProps {
 }
 
 interface FormErrors {
+  service?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -25,6 +27,10 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
+  const hasService = calculatorState.surfaceId !== null;
+  const estimate = calculateEstimate(calculatorState);
+  const displayTotal = hasService ? estimate.total : 0;
+
   const selectedAddonsText = calculatorState.addons
     .map((id) => QUOTE_ADDONS.find((a) => a.id === id)?.label)
     .filter(Boolean)
@@ -32,6 +38,9 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
+    if (!hasService) {
+      next.service = 'Please pick a driveway type in the Instant Estimator above first';
+    }
     if (name.trim().length < 2) next.name = 'Please enter your full name';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Please enter a valid email address';
@@ -66,38 +75,41 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
 
   if (submittedRef) {
     return (
-      <div className="rounded-3xl bg-[#FFFFFF] border border-[#CFD9DC] p-8 sm:p-10">
-        <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-full bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shrink-0">
+      <div className="rounded-2xl sm:rounded-3xl bg-[#FFFFFF] border border-[#CFD9DC] p-6 sm:p-10">
+        <div className="flex items-start gap-3.5 sm:gap-4">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" strokeWidth={2} />
           </div>
           <div className="space-y-3">
             <p className="text-xs font-mono text-[#2F6F78]">
               Quote Request Received · Ref {submittedRef}
             </p>
-            <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0D1F23]">
-              Thanks, {name.trim().split(' ')[0]} — your written quote is queued
+            <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0D1F23]">
+              Thanks, {name.trim().split(' ')[0]} — your quote is queued
             </h3>
             <p className="text-sm text-[#3E555E] leading-relaxed max-w-lg">
-              You pay $0 today. Our owner reviews satellite sizing and emails a flat-rate proposal within 2 business hours
+              Our owner reviews satellite sizing and emails a flat-rate confirmation within 2 business hours
             </p>
             <div className="pt-4 mt-4 border-t border-[#CFD9DC] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#3E555E]">
               <div>
-                <span className="block font-mono text-[#0D1F23]">Surface &amp; Size</span>
+                <span className="block font-mono text-[#0D1F23]">Driveway &amp; Size</span>
                 <span>
-                  {SURFACE_TO_LABEL[calculatorState.surfaceId]} · {calculatorState.sqft.toLocaleString()} sq ft
+                  {calculatorState.surfaceId
+                    ? SURFACE_TO_LABEL[calculatorState.surfaceId]
+                    : 'Not selected'}{' '}
+                  · {calculatorState.sqft.toLocaleString()} sq ft
                 </span>
               </div>
               <div>
                 <span className="block font-mono text-[#0D1F23]">Preferred Window</span>
                 <span>{windowPref}</span>
               </div>
-              {lockedEstimate !== null && (
-                <div>
-                  <span className="block font-mono text-[#0D1F23]">Calculator Estimate</span>
-                  <span className="tabular-nums">Around ${lockedEstimate}</span>
-                </div>
-              )}
+              <div>
+                <span className="block font-mono text-[#0D1F23]">Estimated Total</span>
+                <span className="tabular-nums font-semibold text-[#0D1F23]">
+                  ~${lockedEstimate ?? displayTotal}
+                </span>
+              </div>
               <div>
                 <span className="block font-mono text-[#0D1F23]">Contact</span>
                 <span>{phone} · {email}</span>
@@ -106,7 +118,7 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[#1F4A52] underline underline-offset-4 cursor-pointer"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#1F4A52] underline underline-offset-4 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Submit another property
@@ -121,29 +133,45 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl bg-[#FFFFFF] border border-[#CFD9DC] p-6 sm:p-9 space-y-5 shadow-[0_8px_30px_rgba(13,31,35,0.04)]"
+      className="rounded-2xl sm:rounded-3xl bg-[#FFFFFF] border border-[#CFD9DC] p-5 sm:p-9 space-y-4 sm:space-y-5 shadow-[0_8px_30px_rgba(13,31,35,0.04)]"
     >
-      {/* Pre-filled summary strip synced with calculator */}
-      <div className="pb-4 border-b border-[#CFD9DC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#3E555E]">
-        <span>
-          Scope:{' '}
-          <strong className="font-semibold text-[#0D1F23]">
-            {SURFACE_TO_LABEL[calculatorState.surfaceId]}
-          </strong>{' '}
-          ·{' '}
-          <span className="font-mono tabular-nums">
-            {calculatorState.sqft.toLocaleString()} sq ft
-          </span>
-          {selectedAddonsText ? ` · ${selectedAddonsText}` : ''}
-        </span>
-        {lockedEstimate !== null && (
-          <span className="font-mono tabular-nums text-[#1F4A52] font-semibold">
-            Est. ~${lockedEstimate}
-          </span>
+      {/* Pre-filled summary strip synced live with Instant Estimator */}
+      <div className="pb-3.5 sm:pb-4 border-b border-[#CFD9DC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#3E555E]">
+        {hasService && calculatorState.surfaceId ? (
+          <>
+            <span>
+              Selected:{' '}
+              <strong className="font-semibold text-[#0D1F23]">
+                {SURFACE_TO_LABEL[calculatorState.surfaceId]}
+              </strong>{' '}
+              ·{' '}
+              <span className="font-mono tabular-nums">
+                {calculatorState.sqft.toLocaleString()} sq ft
+              </span>
+              {selectedAddonsText ? ` · ${selectedAddonsText}` : ''}
+            </span>
+            <span className="font-mono tabular-nums text-[#1F4A52] font-semibold">
+              Est. ~<AnimatedNumber value={displayTotal} prefix="$" />
+            </span>
+          </>
+        ) : (
+          <div className="w-full flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[#3E555E]">
+              No service picked yet — select your driveway type above
+            </span>
+            <a
+              href="#calculator"
+              className="inline-flex items-center gap-1 font-semibold text-[#1F4A52] hover:text-[#0D1F23] underline underline-offset-4 whitespace-nowrap"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+              Go to Estimator
+            </a>
+          </div>
         )}
       </div>
+      {errors.service && <p className="text-xs font-medium text-[#9E2A2B]">{errors.service}</p>}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         <div>
           <label htmlFor="q-name" className="block text-xs font-semibold text-[#0D1F23] mb-1.5">
             Full name
@@ -179,7 +207,7 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         <div>
           <label htmlFor="q-email" className="block text-xs font-semibold text-[#0D1F23] mb-1.5">
             Email address
@@ -246,14 +274,25 @@ export function QuoteForm({calculatorState, lockedEstimate}: QuoteFormProps) {
         />
       </div>
 
-      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <button
           type="submit"
-          className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0D1F23] text-[#F6F8F8] text-sm font-semibold hover:bg-[#1F4A52] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+          disabled={!hasService}
+          className={`inline-flex items-center justify-center px-6 sm:px-7 py-3 rounded-full text-sm font-semibold transition-colors duration-150 whitespace-nowrap ${
+            hasService
+              ? 'bg-[#0D1F23] text-[#F6F8F8] hover:bg-[#1F4A52] cursor-pointer'
+              : 'bg-[#D3DDE0] text-[#5B7279] cursor-not-allowed'
+          }`}
         >
-          Send Quote Request ($0 Today)
+          {hasService ? (
+            <>
+              Send Quote Request (~<AnimatedNumber value={displayTotal} prefix="$" />)
+            </>
+          ) : (
+            'Select a Service Above First'
+          )}
         </button>
-        <span className="text-xs text-[#3E555E]">
+        <span className="text-[11px] sm:text-xs text-[#3E555E]">
           {NEIGHBORHOODS.slice(0, 4).join(' · ')}
         </span>
       </div>

@@ -14,11 +14,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#F6F8F8]/94 backdrop-blur-md border-b border-[#CFD9DC]">
-      <div className="w-full px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+      <div className="w-full px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#top"
-          className="font-display text-xl font-bold tracking-[-0.03em] text-[#0D1F23] whitespace-nowrap shrink-0"
+          className="font-display text-lg sm:text-xl font-bold tracking-[-0.03em] text-[#0D1F23] whitespace-nowrap shrink-0"
         >
           Curbline Wash
         </a>

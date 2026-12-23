@@ -275,12 +275,12 @@ export function HelpChatWidget({open, onOpenChange}: HelpChatWidgetProps) {
         onClick={() => onOpenChange(!open)}
         aria-label={open ? 'Close help chat' : 'Open help chat'}
         aria-expanded={open}
-        className="w-13 h-13 rounded-full bg-[#0D1F23] hover:bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shadow-[0_10px_28px_rgba(13,31,35,0.28)] transition-all duration-200 hover:scale-105 cursor-pointer"
+        className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#0D1F23] hover:bg-[#1F4A52] text-[#F6F8F8] flex items-center justify-center shadow-[0_10px_28px_rgba(13,31,35,0.28)] transition-all duration-200 hover:scale-105 cursor-pointer"
       >
         {open ? (
-          <X className="w-5 h-5" strokeWidth={2} />
+          <X className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={2} />
         ) : (
-          <MessageCircle className="w-5 h-5" strokeWidth={2} />
+          <MessageCircle className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={2} />
         )}
       </button>
     </div>
